@@ -34,10 +34,11 @@ def get_shapes_list(
     from .downgrader import downgrade_shape, distinct_downgrades
 
     task_shapes: list[list[str]] = []
-    i = -1
-    for task in task_processors:
-        i += 1
-        complexity = world.random.randint(len(task) + 2 + (i // 3), len(task) + 3 + i)
+    growth_gradient = world.options.complexity_growth_gradient["Job lines"]
+
+    for i in range(len(task_processors)):
+        task = task_processors[i]
+        complexity = len(task) + growth_gradient * i
         builder = generate_shape(world, task, complexity)
         shapes, builder = distinct_downgrades(world, builder, task.copy(), len(task)-1, complexity, builder.build(), [])
         if i < 3 or (len(task) < 5 and world.random.choice((True, False, False))):

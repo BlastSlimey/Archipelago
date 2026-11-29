@@ -136,8 +136,7 @@ class JobsAdjustments(ExtendedOptionCounter):
 class OperatorLevelsAdjustments(ExtendedOptionCounter):
     """
     Adjust various parameters of operator levels.
-    Any minimum parameter cannot be higher than its corresponding maximum
-    parameter. Weighting for each parameter individually, "random", and
+    Weighting for each parameter individually, "random", and
     "random-range-x-y" are supported.
 
     - **Operator lines** (1-100) - The amount of operator lines that can
@@ -177,8 +176,7 @@ class StartingPoints(ExtendedOptionCounter):
     """
     Adjust the amount of research/blueprint credits and platform
     capacity given at the start of the game.
-    Any minimum parameter cannot be higher than its corresponding
-    maximum parameter. Weighting for each parameter individually,
+    Weighting for each parameter individually,
     "random", and "random-range-x-y" are supported.
 
     Allowed values (in range) are...
@@ -218,6 +216,36 @@ class RequiredShapesMultiplier(Range):
     range_start = 1
     range_end = 1000
     default = 100
+
+
+class ComplexityGrowthGradient(ExtendedOptionCounter):
+    """
+    Adjusts the increase of shape complexity per milestone, job line,
+    job within a line, and blueprint tier. One (1) complexity corresponds
+    one processing operation (e.g. cutting the shape in half once).
+    Weighting for each parameter individually, "random", and
+    "random-range-x-y" are supported.
+
+    - **Milestones** (1-10) - Growth gradient for each milestone's
+        final shapes. 2 complexity is always added to each of them,
+        thereby starting the first milestone at 2 complexity.
+    - **Milestones** (0-10) - Growth gradient for each job line's
+        final shape. Complexity equal to the amount of jobs with a
+        line is always added to each of them.
+    """
+    display_name = "Complexity Growth Gradient"
+    valid_keys = [
+        "Milestones",
+        "Job lines",
+    ]
+    default = {
+        "Milestones": 3,
+        "Job lines": 1,
+    }
+    individual_min_max = {
+        "Milestones": (1, 10),
+        "Job lines": (0, 10),
+    }
 
 
 class LocationAdjustments(Deprecated, ExtendedOptionCounter):
@@ -330,7 +358,7 @@ class ShapeGenerationAdjustments(ExtendedOptionCounter):
 
 class BlueprintShapes(Choice):
     """
-    Choose which set of shapes rewards the player with blueprint points.
+    Choose which set of shapes rewards the player with blueprint credits.
 
     If tetragonal shapes are chosen, **Regular**, **Hard**, and **Insane**
     use the corresponding scenario's set.
@@ -537,6 +565,7 @@ class Shapez2Options(PerGameCommonOptions):
     operator_levels_adjustments: OperatorLevelsAdjustments
     starting_points: StartingPoints
     required_shapes_multiplier: RequiredShapesMultiplier
+    complexity_growth_gradient: ComplexityGrowthGradient
     location_adjustments: LocationAdjustments  # Deprecated
     shape_configuration: ShapeConfiguration
     operator_lines_shapes: OperatorLinesShapes

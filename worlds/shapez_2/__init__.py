@@ -203,6 +203,7 @@ class Shapez2World(World):
                 "operator_levels_adjustments": self.options.operator_levels_adjustments.value,
                 "starting_points": self.options.starting_points.value,
                 "required_shapes_multiplier": self.options.required_shapes_multiplier.value,
+                "complexity_growth_gradient": self.options.complexity_growth_gradient.value,
                 "shape_configuration": self.options.shape_configuration.current_key,
                 "operator_lines_shapes": self.options.operator_lines_shapes.value,
                 "shape_generation_adjustments": self.options.shape_generation_adjustments.value,
