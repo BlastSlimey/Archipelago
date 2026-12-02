@@ -5,9 +5,28 @@ import orjson
 
 from settings import get_settings
 from worlds.Files import APAutoPatchInterface
+from worlds.LauncherComponents import (components, Component, Type as ComponentType, SuffixIdentifier,
+                                       open_patch as launcher_open_patch)
 
 if TYPE_CHECKING:
     from . import Shapez2World
+
+
+def run_patcher(*args):
+    if not args:
+        launcher_open_patch()
+        return
+    handler = Shapez2ScenarioContainer(args[0])
+    target = os.path.splitext(args[0])[0]+handler.result_file_ending
+    handler.patch(target)
+
+
+components.append(Component(
+    display_name="shapez 2 Scenario Installer",
+    component_type=ComponentType.CLIENT,
+    func=run_patcher,
+    file_identifier=SuffixIdentifier(".spz2scenario"),
+))
 
 
 class Shapez2ScenarioContainer(APAutoPatchInterface):
