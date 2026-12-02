@@ -44,7 +44,7 @@ class Shapez2Settings(settings.Group):
     class OverwriteScenario(settings.Bool):
         """If enabled, running the patch file overwrites the already installed AP scenario, if one exists."""
 
-    save_data_folder: SaveDataFolder = SaveDataFolder(os.getenv("AppData") + "/../LocalLow/tobspr Games/shapez 2")
+    save_data_folder: SaveDataFolder = SaveDataFolder((os.getenv("AppData") or "") + "/../LocalLow/tobspr Games/shapez 2")
     overwrite_scenario: OverwriteScenario | bool = True
 
 
