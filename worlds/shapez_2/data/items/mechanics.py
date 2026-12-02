@@ -13,11 +13,11 @@ always: dict[str, ItemData] = {
 
 starting: dict[str, ItemData] = {
     "Space Platforms": ItemData(2100, always_progression, "Platforms", "RemoteSpacePlatforms", (), (), ("RUIslandPlacement", )),
-    "2nd Space Level": ItemData(2101, always_progression, "Platforms", "Remote2ndSpaceLevel", (), (), ("RUIslandLayer2", )),
+    "2nd Space Level": ItemData(2101, always_useful, "Platforms", "Remote2ndSpaceLevel", (), (), ("RUIslandLayer2", )),
     # That item just keeps messing up the UI
     # "Wires (Category)": ItemData(2102, always_useful, "SignalTransportGroup", "RemoteWiresCategory", (), (), ("RUWires", )),
     "Fluids": ItemData(2104, always_progression, "FluidsCategory", "RemoteFluids", (), (), ("RUFluids", )),
-    "Shop": ItemData(2105, always_progression, "SideUpgrades", "RemoteShop", (), (), ("RUSideUpgrades", )),
+    "Shop": ItemData(2105, always_useful, "SideUpgrades", "RemoteShop", (), (), ("RUSideUpgrades", )),
 }
 
 special: dict[str, ItemData] = {
