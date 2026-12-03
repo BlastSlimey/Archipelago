@@ -220,31 +220,38 @@ class RequiredShapesMultiplier(Range):
 
 class ComplexityGrowthGradient(ExtendedOptionCounter):
     """
-    Adjusts the increase of shape complexity per milestone, job line,
-    job within a line, and blueprint tier. One (1) complexity corresponds
-    one processing operation (e.g. cutting the shape in half once).
+    Adjusts the increase of shape complexity per milestone,
+    job line, and operator line (that isn't a milestone or job
+    shape). 1 complexity corresponds to one processing
+    operation (e.g. cutting the shape in half once).
     Weighting for each parameter individually, "random", and
     "random-range-x-y" are supported.
 
-    - **Milestones** (1-10) - Growth gradient for each milestone's
-        final shapes. 2 complexity is always added to each of them,
-        thereby starting the first milestone at 2 complexity.
-    - **Milestones** (0-10) - Growth gradient for each job line's
-        final shape. Complexity equal to the amount of jobs with a
-        line is always added to each of them.
+    - **Milestones** (1-10) - Growth gradient for each
+        milestone's final shapes. The first milestone always
+        starts with 3 complexity.
+    - **Job lines** (0-10) - Growth gradient for each job line's
+        final shape. Complexity equal to the amount of jobs
+        within a line plus 1 is always added to each of them.
+    - **Operator lines** (0-20) - Growth gradient for each
+        operator line that isn't a milestone or job shape.
+        15 complexity are always added to each of them.
     """
     display_name = "Complexity Growth Gradient"
     valid_keys = [
         "Milestones",
         "Job lines",
+        "Operator lines",
     ]
     default = {
         "Milestones": 3,
         "Job lines": 1,
+        "Operator lines": 5,
     }
     individual_min_max = {
         "Milestones": (1, 10),
         "Job lines": (0, 10),
+        "Operator lines": (0, 20),
     }
 
 

@@ -38,7 +38,7 @@ def get_shapes_list(
 
     for i in range(len(task_processors)):
         task = task_processors[i]
-        complexity = len(task) + growth_gradient * i
+        complexity = len(task) + 1 + growth_gradient * i
         builder = generate_shape(world, task, complexity)
         shapes, builder = distinct_downgrades(world, builder, task.copy(), len(task)-1, complexity, builder.build(), [])
         if i < 3 or (len(task) < 5 and world.random.choice((True, False, False))):

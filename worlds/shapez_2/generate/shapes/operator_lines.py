@@ -59,19 +59,21 @@ def get_shapes_list(
     max_tasks_per_line = world.options.jobs_adjustments["Maximum checks per job line"]
     use_milestones = world.options.operator_lines_shapes.is_milestones
     use_jobs = world.options.operator_lines_shapes.is_jobs
+    growth_gradient = world.options.complexity_growth_gradient["Operator lines"]
     full_jobs = ()
     if use_jobs:
         full_jobs = tuple(i for i in range(len(world.task_counts)) if world.task_counts[i] == max_tasks_per_line)
     jobs_start = 0 if not use_milestones else milestone_count - 2
 
+    complexity = 15
     for line_index in range(line_count-random_lines_count):
         if use_milestones and line_index + 2 < milestone_count:
             operator_shapes.append(line_index + 2)
         elif use_jobs and line_index >= jobs_start and line_index - jobs_start < len(full_jobs):
             operator_shapes.append(-full_jobs[line_index - jobs_start])
         else:
-            operator_shapes.append(generate_shape(world, operator_processors[line_index],
-                                                  world.random.randint(15, 30)).build())
+            operator_shapes.append(generate_shape(world, operator_processors[line_index], complexity).build())
+            complexity += growth_gradient
     operator_shapes.extend([None] * random_lines_count)
 
     return operator_shapes

@@ -35,7 +35,7 @@ def get_shapes_list(world: "Shapez2World") -> list[tuple[list[str], list[str]]]:
 
     for i in range(len(world.milestone_processors)):
         milestone = world.milestone_processors[i]
-        complexity = 1 + growth_gradient * i
+        complexity = 3 + growth_gradient * i
         # Assumes all milestones have at least 1 processor
         builder1 = generate_shape(world, milestone, complexity)
         line_1 = distinct_downgrades(world, builder1, milestone.copy(), min(2, len(milestone)), complexity, builder1.build(), [])[0]
