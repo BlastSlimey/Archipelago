@@ -9,7 +9,7 @@ from BaseClasses import MultiWorld, Tutorial
 from Options import Option
 from worlds.AutoWorld import WebWorld, World
 from . import items, locations, options, output
-from worlds.LauncherComponents import components, Component
+from worlds.LauncherComponents import components, Component, Type as ComponentType
 
 if TYPE_CHECKING:
     from .generate.shapes import Processor
@@ -22,7 +22,7 @@ def run_client():
     p.start()
 
 
-components.append(Component("shapez 2 Client", func=run_client))
+components.append(Component("shapez 2 Manual-like Client", func=run_client, component_type=ComponentType.MISC))
 
 
 class Shapez2Settings(settings.Group):
