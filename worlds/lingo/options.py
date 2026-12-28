@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from schema import And, Schema
 
-from Options import Toggle, Choice, DefaultOnToggle, Range, PerGameCommonOptions, StartInventoryPool, OptionDict, \
+from Options import Toggle, Choice, DefaultOnToggle, Range, PerGameCommonOptions, StartInventoryPool, OptionCounter, \
     OptionGroup
 from .items import TRAP_ITEMS
 
@@ -153,6 +153,12 @@ class ShuffleSunwarps(Toggle):
     display_name = "Shuffle Sunwarps"
 
 
+class ShuffleLayout(Toggle):
+    """If on, the layouts of certain areas will be randomized. Currently, this only includes The Bearer and The Steady,
+    but it may be expanded to more areas in the future."""
+    display_name = "Shuffle Layout"
+
+
 class VictoryCondition(Choice):
     """Change the victory condition.
 
@@ -222,13 +228,14 @@ class TrapPercentage(Range):
     default = 20
 
 
-class TrapWeights(OptionDict):
+class TrapWeights(OptionCounter):
     """Specify the distribution of traps that should be placed into the pool.
 
     If you don't want a specific type of trap, set the weight to zero.
     """
     display_name = "Trap Weights"
-    schema = Schema({trap_name: And(int, lambda n: n >= 0) for trap_name in TRAP_ITEMS})
+    valid_keys = TRAP_ITEMS
+    min = 0
     default = {trap_name: 1 for trap_name in TRAP_ITEMS}
 
 
@@ -289,6 +296,7 @@ class LingoOptions(PerGameCommonOptions):
     pilgrimage_allows_paintings: PilgrimageAllowsPaintings
     sunwarp_access: SunwarpAccess
     shuffle_sunwarps: ShuffleSunwarps
+    shuffle_layout: ShuffleLayout
     victory_condition: VictoryCondition
     mastery_achievements: MasteryAchievements
     level_2_requirement: Level2Requirement
