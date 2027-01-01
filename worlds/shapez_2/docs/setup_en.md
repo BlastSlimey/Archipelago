@@ -28,11 +28,15 @@ LiAuO2's Better Scenario Screen mod installed.
 
 ## Playing your slot
 
+Create a new save file and select Classic -> "Archipelago (Player name)" as the scenario. However, a bug in the game 
+causes the button to be partially cut off in the UI. If it isn't clickable, change your UI scale in the game's 
+settings. This can also be fixed using LiAuO2's Better Scenario Screen mod from the workshop.
+
 If you generated a single shapez 2 world, then you can just start playing the custom scenario without further setup.
 If there are multiple worlds in the generated multiworld, you will need to connect to the multiworld using the 
 2hapezipelago mod. To do that, create/open the save file, press F1 to open the debug console, and type in 
 `2hapezipelago.connect playername@address:port` (if your room has a password, then type in 
-`2hapezipelago.connectpassword playername@address:port password` instead, also if your playername contains spaces, 
+`2hapezipelago.connectpassword playername@address:port password` instead; also if your playername contains spaces, 
 then put the connection details into quotes). If you reopen your save file at a later point, 
 you can simply type `2hapezipelago.reconnect` into the console, since your connection details are stored 
 in the save file. To change the port, type in the full connection details again.
